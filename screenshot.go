@@ -191,7 +191,7 @@ func parseScreenshotSize(raw string) (width, height int, err error) {
 }
 
 func handleAPIScreenshot(c *gin.Context) {
-	token, apiErr := authenticateAPIToken(c.GetHeader("Authorization"))
+	token, apiErr := authenticateAPICaller(c) // fork: also the device password
 	if apiErr != nil {
 		writeAPIError(c, nil, apiErr)
 		return
