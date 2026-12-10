@@ -217,8 +217,7 @@ func setupRouter() *gin.Engine {
 	}
 
 	// The signaling route takes the login cookie or an API token (a viewer).
-	r.GET(localSignalingPath, forkSignalingAuthMiddleware(), handleLocalWebRTCSignal) // fork: also the device password
-	r.GET("/screenshot.jpg", handleScreenshotJPEG)                                    // fork: full size, cookie or password
+	r.GET(localSignalingPath, signalingAuthMiddleware(), handleLocalWebRTCSignal)
 
 	// Protected routes (allows both password and noPassword modes)
 	protected := r.Group("/")
@@ -312,9 +311,6 @@ func handleLocalWebRTCSignal(c *gin.Context) {
 	if v, ok := c.Get(signalingViewerKey); ok {
 		viewer = v.(*apiViewer)
 		stillAuthorized = viewer.stillValid
-	}
-	if check, ok := passwordStillAuthorized(c); ok { // fork: a connection with the device password
-		stillAuthorized = check
 	}
 	externalIP := externalIPFromHost(c.Request.Host, ownIPAddrs())
 	err = handleWebRTCSignalWsMessages(wsCon, false, source, connectionID, stillAuthorized, viewer, externalIP, &scopedLogger)

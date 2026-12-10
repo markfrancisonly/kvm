@@ -297,7 +297,6 @@ go test -run TestAPIReferenceIsCurrent -update-api-reference .
 | `getKeyboardLayouts` |  | object[] |
 | `getKeyboardLedState` |  | object |
 | `getLocalVersion` |  | object |
-| `getSessionActive` |  | boolean |
 | `getStorageDownloadState` |  | object |
 | `getStorageSpace` |  | object |
 | `getUSBState` |  | string |

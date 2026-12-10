@@ -25,7 +25,7 @@ func handleAPIRPC(c *gin.Context) {
 	body := http.MaxBytesReader(c.Writer, c.Request.Body, apiMaxBodyBytes)
 	decodeErr := json.NewDecoder(body).Decode(&request)
 
-	token, apiErr := authenticateAPICaller(c) // fork: also the device password
+	token, apiErr := authenticateAPIToken(c.GetHeader("Authorization"))
 	if apiErr != nil {
 		writeAPIError(c, nil, apiErr)
 		return
